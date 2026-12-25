@@ -116,6 +116,8 @@ Put your values in the copy. It holds a secret and is in `.gitignore`.
 
 ### 4. Deploy
 
+The project ID is in the [General settings](https://docs.catalyst.zoho.com/en/getting-started/set-up-a-catalyst-project/general-settings/) of your project, and the org ID is part of the [console URL](https://docs.catalyst.zoho.com/en/getting-started/catalyst-organizations/).
+
 ```bash
 npm install -g zcatalyst-cli
 catalyst login
@@ -124,7 +126,7 @@ catalyst init --org YOUR_ORG_ID -p YOUR_PROJECT_ID -ni
 catalyst deploy
 ```
 
-Keep the existing `catalyst.json` if `init` asks. The deploy builds `client/auth.bundle.js` first and prints the address of the app, which ends in `/app/index.html`.
+Check afterwards that the content of `catalyst.json` is unchanged. The deploy builds `client/auth.bundle.js` first and prints the address of the app, which ends in `/app/index.html`.
 
 A project has one web client, and it keeps its first name. If yours already has one, this deploy replaces that page. If the deploy stops because the name is different, put the existing name in `client/client-package.json`.
 
@@ -174,7 +176,7 @@ Not found is `{ "found": false, "parts": [], "sources": [] }`.
 
 ## How it works
 
-**Why not Catalyst Search?** Data Store search matches words in columns that have the Search Index setting, and that setting is [not available for Text columns](https://docs.catalyst.zoho.com/en/cloud-scale/help/data-store/columns/). A VarChar column holds at most 255 characters, too short for a useful passage. The documented result is rows, without a relevance score, and this app needs one to pick the best passages. So the ranking is about 50 lines of [BM25](https://en.wikipedia.org/wiki/Okapi_BM25) in `lib/rank.js`, with tests.
+**Why not Catalyst Search?** Data Store search matches words in columns that have the Search Index setting, and that setting is [not available for Text columns](https://docs.catalyst.zoho.com/en/cloud-scale/help/data-store/columns/). A Var Char column is meant for up to 255 characters, too short for a useful passage, so the passages are in a Text column. The documented result is rows, without a relevance score, and this app needs one to pick the best passages. So the ranking is about 50 lines of [BM25](https://en.wikipedia.org/wiki/Okapi_BM25) in `lib/rank.js`, with tests.
 
 **Citations.** Each passage goes to Claude as its own document with [citations](https://platform.claude.com/docs/en/build-with-claude/citations) turned on, so the API returns the quoted text and the document it is from. `lib/answer.js` checks both again.
 

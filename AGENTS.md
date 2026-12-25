@@ -32,7 +32,7 @@ Questions about Markdown documents, on Catalyst by Zoho with the Claude API. One
 - Measured on 25 December 2026 in the Development environment: a SELECT without LIMIT returned at most 300 rows by default without a warning, and a larger LIMIT was refused. Read in pages. `LIMIT 1,300` is the first page: rows count from 1, and `LIMIT 0,300` gives the same rows.
 - A conditional UPDATE is not a lock; use an insert into a unique column.
 - In the browser, `await zcAuth.init()` comes before `isUserAuthenticated()`. Without it the first visit fails.
-- `deleteRows` takes [at most 200 row IDs](https://docs.catalyst.zoho.com/en/sdk/javascript/v1/cloudscale/datastore/bulk-operations/bulk-delete/).
+- By default, `deleteRows` takes [at most 200 row IDs](https://docs.catalyst.zoho.com/en/sdk/javascript/v1/cloudscale/datastore/bulk-operations/bulk-delete/).
 - Text columns cannot have a [Search Index](https://docs.catalyst.zoho.com/en/cloud-scale/help/data-store/columns/), so `executeSearchQuery` cannot search the passages.
 - The SDK repeats a request after a connection error, writes included. Read the row back and compare.
 - In `catalyst.json` the functions folder is `functions.source`. The function is at `/server/docs_qa/...`, without `/execute`.
