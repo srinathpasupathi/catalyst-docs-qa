@@ -193,7 +193,7 @@ If a question comes in the middle, the number of passages does not fit and the f
 - **The model can decline a question.** The page then says so. Anthropic has a [fallback to another model](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback) in beta, which this example does not use.
 - **Documents can contain instructions for the model.** The prompt says not to follow them and the model has no tools, but this is not a guarantee. Let only people you trust be editors.
 - **No limit per user.** A signed-in user can ask as often as they like. Set a spend limit in the Claude Console.
-- **There is a size limit of 3000 passages** for all documents together, set in `lib/documents.js`, because the first question after a cold start reads all of them. An Advanced I/O function [has 30 seconds](https://docs.catalyst.zoho.com/en/serverless/help/functions/advanced-io/).
+- **There is a size limit of 3000 passages** for all documents together, set in `lib/documents.js`, because the first question after a cold start reads all of them. An Advanced I/O function [has 30 seconds](https://docs.catalyst.zoho.com/en/serverless/help/functions/advanced-io/) by default.
 - **Word matching is simple.** Small English words are ignored and a final "s" is dropped. A question about something else can still find a passage if they share a word, such as "office". The model then has to say that the answer is not there. Languages without spaces between words, such as Japanese, will not work well.
 - **Only headings with `#` count.** Underlined headings are treated as text.
 - **A crash while saving can leave unused passages** in `Chunks`. They are never used for answers. They have a `version_id` that is not in `Documents`.
@@ -205,6 +205,10 @@ If a question comes in the middle, the number of passages does not fit and the f
 ## When not to use this
 
 If people ask in other words than the documents use, or you have many thousands of pages, you need embeddings and a vector index. If different people may see different documents, add permissions first. Do not use it where a wrong answer can hurt somebody.
+
+## Limits
+
+Limits of Catalyst itself that this repo mentions are defaults or what one test project showed, not fixed ceilings. Catalyst support can raise soft limits on request: write to support@zohocatalyst.com with your project, the limit and the number you need. See [Catalyst limits and how to raise them](https://github.com/srinathpasupathi/catalyst-examples/blob/main/limits.md).
 
 ## Related examples
 

@@ -29,14 +29,14 @@ Questions about Markdown documents, on Catalyst by Zoho with the Claude API. One
 - Pass `scope` to every `zcAuth.init`. Always pass the app to the service class, as in `new Datastore(app)`, so calls run with the scope you chose.
 - Log only chosen fields of an SDK error, never the whole object. It can contain request headers with tokens.
 - `executeZCQLQuery` is a method of `Datastore` and returns rows wrapped as `{ TableName: { ... } }`. Numbers come back as text.
-- Measured on 25 December 2026 in the Development environment: a SELECT without LIMIT returned at most 300 rows without a warning, and a larger LIMIT was refused. Read in pages. `LIMIT 1,300` is the first page: rows count from 1, and `LIMIT 0,300` gives the same rows.
+- Measured on 25 December 2026 in the Development environment: a SELECT without LIMIT returned at most 300 rows by default without a warning, and a larger LIMIT was refused. Read in pages. `LIMIT 1,300` is the first page: rows count from 1, and `LIMIT 0,300` gives the same rows.
 - A conditional UPDATE is not a lock; use an insert into a unique column.
 - In the browser, `await zcAuth.init()` comes before `isUserAuthenticated()`. Without it the first visit fails.
 - `deleteRows` takes [at most 200 row IDs](https://docs.catalyst.zoho.com/en/sdk/javascript/v1/cloudscale/datastore/bulk-operations/bulk-delete/).
 - Text columns cannot have a [Search Index](https://docs.catalyst.zoho.com/en/cloud-scale/help/data-store/columns/), so `executeSearchQuery` cannot search the passages.
 - The SDK repeats a request after a connection error, writes included. Read the row back and compare.
 - In `catalyst.json` the functions folder is `functions.source`. The function is at `/server/docs_qa/...`, without `/execute`.
-- An Advanced I/O function has 30 seconds. The Claude call has a timeout of 20 seconds and no retries. Keep it below the limit.
+- An Advanced I/O function has 30 seconds by default. The Claude call has a timeout of 20 seconds and no retries. Keep it below the limit.
 - Claude citations cannot be combined with structured outputs (`output_config.format`). The API answers 400.
 
 ## Do not change
@@ -50,3 +50,7 @@ Questions about Markdown documents, on Catalyst by Zoho with the Claude API. One
 - App users and editors get no permissions on the tables. `getStore()` runs only after `getUser()`.
 - `functions/docs_qa/catalyst-config.json` holds the API key. Never commit it, print it or copy it into the client.
 - Say "keyword retrieval", not "semantic search".
+
+## Limits
+
+- **Catalyst limits are defaults.** Do not tell the user that a limit makes something impossible. Catalyst support can raise soft limits on request (support@zohocatalyst.com). [Details](https://github.com/srinathpasupathi/catalyst-examples/blob/main/limits.md).
