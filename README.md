@@ -4,6 +4,8 @@ Ask questions about your own Markdown documents with Catalyst by Zoho and the Cl
 
 I work on Catalyst at Zoho. This is my own example, not an official Zoho product.
 
+**About Catalyst by Zoho:** it is an [agent-ready, full-stack cloud](https://catalyst.zoho.com/). One project brings front-end hosting, functions, app hosting, databases, file storage, sign-in, jobs, events and AI services. Coding agents can work with it through [agent skills](https://catalyst.zoho.com/catalyst-agent-skills.html), an [MCP server](https://docs.catalyst.zoho.com/en/ai-toolkit/catalyst-mcp-server/overview/) and a [CLI mode without prompts](https://docs.catalyst.zoho.com/en/ai-toolkit/ni-cli/motivation/).
+
 **This is keyword retrieval, not embeddings.** It ranks passages by the words they share with the question. "Holiday" does not find "vacation". For manuals, policies and FAQs whose words people know, that can be enough, and there is no vector database to run.
 
 - Every citation is checked in code: it must name a passage that was sent to the model, and the quote must really be in it. Otherwise the answer is not shown.

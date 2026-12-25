@@ -1,5 +1,7 @@
 # For coding agents
 
+Catalyst by Zoho is an agent-ready, full-stack cloud. This example uses only some of its services. Before you add a feature, look at the [list of services](https://github.com/srinathpasupathi/catalyst-examples/blob/main/guides/what-is-catalyst-by-zoho.md) and pick the one that fits.
+
 Questions about Markdown documents, on Catalyst by Zoho with the Claude API. One web client, one Advanced I/O function, two Data Store tables. Keyword ranking, no embeddings.
 
 ## Layout
