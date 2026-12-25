@@ -1,0 +1,15 @@
+{
+  "deployment": {
+    "name": "docs_qa",
+    "stack": "node24",
+    "type": "advancedio",
+    "env_variables": {
+      "ANTHROPIC_API_KEY": "YOUR_ANTHROPIC_API_KEY",
+      "CLAUDE_MODEL": "claude-opus-5-6",
+      "EDITOR_ROLES": "Editor"
+    }
+  },
+  "execution": {
+    "main": "index.js"
+  }
+}

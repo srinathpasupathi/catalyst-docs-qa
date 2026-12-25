@@ -1,0 +1,8 @@
+node_modules/
+.catalystrc
+.build/
+*.log
+.env
+client/auth.bundle.js
+REPO.json
+functions/docs_qa/catalyst-config.json
